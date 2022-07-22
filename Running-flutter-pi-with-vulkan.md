@@ -36,7 +36,6 @@ $ meson setup --prefix ~/mesa-install -Dbuildtype=release -Dradeon=false -Damdgp
 $ ninja -C ./drm/build install
 $ PKG_CONFIG_PATH=~/mesa-install/lib/arm-linux-gnueabihf/pkgconfig meson setup --prefix=~/mesa-install -Dbuildtype=release -Dgallium-drivers= -Dllvm=false -Dvulkan-drivers=broadcom -Dglx=disabled -Dplatforms= ./mesa ./mesa/build
 $ ninja -C ./mesa/build install
-$ VK_ICD_DRIVERS_PATH=~/mesa-install/share/vulkan.d/
 ```
 
 ## Running flutter-pi using vulkan
