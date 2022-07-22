@@ -41,7 +41,7 @@ $ ninja -C ./mesa/build install
 ## Running flutter-pi using vulkan
 ### Additional build dependencies
 ```shell
-sudo apt install vulkan-headers libvulkan-dev
+sudo apt install libvulkan-dev
 ```
 
 ### Build flutter-pi with vulkan enabled
