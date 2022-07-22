@@ -34,7 +34,7 @@ $ git clone --depth 1 https://gitlab.freedesktop.org/mesa/mesa.git
 $ git clone --depth 1 https://gitlab.freedesktop.org/mesa/drm.git
 $ meson setup --prefix ~/mesa-install -Dbuildtype=release -Dradeon=false -Damdgpu=false -Dnouveau=false -Dvmwgfx=false -Dfreedreno=false ./drm ./drm/build
 $ ninja -C ./drm/build install
-$ PKG_CONFIG_PATH=~/mesa-install/lib/arm-linux-gnueabihf/pkgconfig meson setup --prefix=~/mesa-install -Dbuildtype=release -Dgallium-drivers= -Dllvm=false -Dvulkan-drivers=broadcom -Dglx=disabled ./mesa ./mesa/build
+$ PKG_CONFIG_PATH=~/mesa-install/lib/arm-linux-gnueabihf/pkgconfig meson setup --prefix=~/mesa-install -Dbuildtype=release -Dgallium-drivers= -Dllvm=false -Dvulkan-drivers=broadcom -Dglx=disabled -Dplatforms= ./mesa ./mesa/build
 $ ninja -C ./mesa/build install
 $ VK_ICD_DRIVERS_PATH=~/mesa-install/share/vulkan.d/
 ```
