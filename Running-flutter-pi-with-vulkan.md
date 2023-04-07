@@ -51,9 +51,11 @@ $ cd flutter-pi
 $ git checkout feature/compositor-ng
 $ mkdir build
 $ cd build
-$ cmake .. -GNinja -DCMAKE_BUILD_TYPE=Release -DENABLE_VULKAN=On
+$ cmake .. -GNinja -DCMAKE_BUILD_TYPE=Release -DENABLE_VULKAN=On -DVULKAN_DEBUG=OFF
 $ ninja
 ```
+
+The `VULKAN_DEBUG` option must be off because the vulkan validation layers that come with Raspbian are broken (at least with the latest mesa that's being used here), and enabling them will result in a segfault at some point. There's of course a way to build the latest validation layers yourself and use those.
 
 ### Run flutter-pi with vulkan enabled
 ```shell
