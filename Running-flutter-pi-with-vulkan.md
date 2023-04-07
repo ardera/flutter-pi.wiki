@@ -32,9 +32,9 @@ $ pip3 install meson
 ```shell
 $ git clone --depth 1 https://gitlab.freedesktop.org/mesa/mesa.git
 $ git clone --depth 1 https://gitlab.freedesktop.org/mesa/drm.git
-$ meson setup --prefix ~/mesa-install -Dbuildtype=release -Dradeon=false -Damdgpu=false -Dnouveau=false -Dvmwgfx=false -Dfreedreno=false ./drm ./drm/build
+$ meson setup --prefix ~/mesa-install -Dbuildtype=release -Dradeon=disabled -Damdgpu=disabled -Dnouveau=disabled -Dvmwgfx=disabled -Dfreedreno=disabled -Detnaviv=disabled -Dc_args="-march=native -mcpu=native -mtune=native" ./drm ./drm/build
 $ ninja -C ./drm/build install
-$ PKG_CONFIG_PATH=~/mesa-install/lib/arm-linux-gnueabihf/pkgconfig meson setup --prefix=~/mesa-install -Dbuildtype=release -Dgallium-drivers= -Dllvm=false -Dvulkan-drivers=broadcom -Dglx=disabled -Dplatforms= ./mesa ./mesa/build
+$ PKG_CONFIG_PATH=~/mesa-install/lib/arm-linux-gnueabihf/pkgconfig meson setup --prefix=~/mesa-install -Dbuildtype=release -Dgallium-drivers= -Dllvm=disabled -Dvulkan-drivers=broadcom -Dglx=disabled -Dplatforms= -Dc_args="-march=native -mcpu=native -mtune=native" ./mesa ./mesa/build
 $ ninja -C ./mesa/build install
 ```
 
