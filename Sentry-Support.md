@@ -1,3 +1,5 @@
+_NOTE: This is WIP._
+
 Flutter-pi has native integration for the official flutter sentry plugin. This enables reporting of flutter-pi crashes (e.g. Segmentation faults), in additional to normal flutter exceptions. Using it is pretty straightforward:
 
 ### Setup
