@@ -4,21 +4,25 @@ Flutter-pi has native integration for the official flutter sentry plugin. This e
 
 ### Setup
 1. First, install sentry specific deps:
-```
-sudo apt install libcurl4-openssl-dev
-```
+    ```
+    sudo apt install libcurl4-openssl-dev
+    ```
+
+2. Make sure you've cloned flutter-pi with submodules. `third_party/sentry-native` should be not empty.
+    - To fetch the submodules after clone: `git submodule update --init --recursive`
+    - To clone flutter-pi with submodules: `git clone --recursive https://github.com/ardera/flutter-pi.git`
 
 2. Build flutter-pi with sentry support:
-```shell
-cmake ... -DBUILD_SENTRY_PLUGIN=On
-```
+    ```shell
+    cmake ... -DBUILD_SENTRY_PLUGIN=On
+    ```
 
 3. Install the normal sentry_flutter package:
-  ```shell
-  flutter pub add sentry_flutter
-  ```
+    ```shell
+    flutter pub add sentry_flutter
+    ```
 
-- Except you need to use a custom platform checker, to enable the native integration:
+    Except you need to use a custom platform checker, to enable the native integration:
 ```dart
 import 'dart:ffi' as ffi;
 
@@ -72,9 +76,11 @@ void main() async {
 Done.
 
 ### C/C++ Stack Traces
-To get useful C/C++ stack traces in sentry, you will need to upload all relevant debug info files with `sentry-cli debug-files upload`. That includes:
+To get useful C/C++ stack traces in sentry, you will need to upload all relevant debug info files with `sentry-cli`. (`sentry-cli debug-files upload`). That includes:
 - flutter-pi, built with debug symbols, so either use `-DCMAKE_BUILD_TYPE=RelWithDebInfo` or `-DCMAKE_BUILD_TYPE=Debug`
 - flutter app, also built with debug symbols. If you use flutterpi_tool, you can just use `flutterpi_tool build --debug-symbols` and upload the whole app bundle.
 
-### Issues
-Currently, only if the app crashes completely (not for exceptions thrown in dart code), the dart frames in the stack traces won't be symbolicated. Though, since most of the native crashes come from C/C++ code instead of dart, that shouldn't be too much of a problem. Somehow crashpad doesn't detect the flutter app ELF as a valid module, so sentry will show all the dart frames as coming from some unknown module.
+### Dart Stack Traces
+Dart stack traces work if they are captured directly inside flutter. E.g. all exceptions you report with [`Sentry.captureException`](https://pub.dev/documentation/sentry_flutter/latest/sentry_flutter/Sentry/captureException.html) will have their proper stack traces in sentry.
+
+However, if the application crashes completely, the dart stack won't be shown correctly on sentry, only the C/C++ stack. Somehow crashpad doesn't detect the app ELF file as a valid module, so sentry will show all the dart frames as coming from some unknown module. Though most complete crashes should come from native code anyway, so this might not be that big of a problem.
