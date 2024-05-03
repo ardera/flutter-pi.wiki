@@ -3,14 +3,15 @@ _NOTE: This is WIP._
 Flutter-pi has native integration for the official flutter sentry plugin. This enables reporting of flutter-pi crashes (e.g. Segmentation faults), in additional to normal flutter exceptions. Using it is pretty straightforward:
 
 ### Setup
-1. First, install sentry specific deps:
+
+1. Make sure you've cloned flutter-pi with submodules. The `third_party/sentry-native` directory should be not empty for you.
+    - To fetch the submodules after clone: `git submodule update --init --recursive`
+    - To clone flutter-pi with submodules: `git clone --recursive https://github.com/ardera/flutter-pi.git`
+
+1. Install sentry specific deps:
     ```
     sudo apt install libcurl4-openssl-dev
     ```
-
-2. Make sure you've cloned flutter-pi with submodules. `third_party/sentry-native` should be not empty.
-    - To fetch the submodules after clone: `git submodule update --init --recursive`
-    - To clone flutter-pi with submodules: `git clone --recursive https://github.com/ardera/flutter-pi.git`
 
 2. Build flutter-pi with sentry support:
     ```shell
