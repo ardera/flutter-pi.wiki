@@ -1,6 +1,6 @@
 _NOTE: This is WIP._
 
-Flutter-pi has native integration for the official flutter sentry plugin. This enables reporting of flutter-pi crashes (e.g. Segmentation faults), in additional to normal flutter exceptions. Using it is pretty straightforward:
+Flutter-pi has native integration for the official flutter sentry plugin. This enables reporting of flutter-pi crashes (e.g. Segmentation faults), in addition to normal flutter exceptions. Using it is pretty straightforward:
 
 ### Setup
 
@@ -23,7 +23,7 @@ Flutter-pi has native integration for the official flutter sentry plugin. This e
     flutter pub add sentry_flutter
     ```
 
-    Except you need to use a custom platform checker, to enable the native integration:
+    The flutter code looks similar to the normal sentry_flutter code, except you need to use a custom platform checker to enable the native integration:
 ```dart
 import 'dart:ffi' as ffi;
 
@@ -67,7 +67,7 @@ void main() async {
     appRunner: () => runApp(MyApp()),
     
     // Needed because sentry doesn't use the platform checker configured in the options
-    // for enable the native integration.
+    // to check for native integration.
     // ignore: invalid_use_of_internal_member
     platformChecker: FlutterpiCompatiblePlatformChecker(),
   );
